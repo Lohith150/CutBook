@@ -1,0 +1,66 @@
+﻿.client-page {
+  min-height: 100vh;
+  background: #080808;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.client-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 40px;
+  box-sizing: border-box;
+  text-align: center;
+  background: #171717;
+  border: 1px solid #c5a15a;
+  border-radius: 10px;
+}
+
+.client-card h1 {
+  font-size: 42px;
+  letter-spacing: 4px;
+}
+
+.client-card h1 span {
+  color: #c5a15a;
+}
+
+.client-eyebrow {
+  color: #c5a15a;
+  letter-spacing: 3px;
+  margin-top: 25px;
+}
+
+.client-card h2 {
+  letter-spacing: 2px;
+}
+
+.client-card p {
+  color: #aaa;
+}
+
+.client-card button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 18px;
+  background: #c5a15a;
+  color: #080808;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.client-card button:hover {
+  background: #e0bd79;
+}
+
+.client-card a {
+  display: inline-block;
+  margin-top: 28px;
+  color: #c5a15a;
+  text-decoration: none;
+}
