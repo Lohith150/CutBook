@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/appointments")
-@CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
+@CrossOrigin(origins = {"http://localhost:5173", "https://cutbook-frontend.onrender.com"}, allowCredentials = "true")
 public class AppointmentController {
 
     private final AppointmentRepository appointmentRepository;

@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/customers")
-@CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
+@CrossOrigin(origins = {"http://localhost:5173", "https://cutbook-frontend.onrender.com"}, allowCredentials = "true")
 public class CustomerController {
 
     private final CustomerService customerService;
