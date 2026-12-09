@@ -1,5 +1,7 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import "./AdminDashboard.css";
+
+const API = "https://cutbook-backend.onrender.com/api/appointments";
 
 function AdminDashboard() {
   const [username, setUsername] = useState("");
@@ -9,6 +11,8 @@ function AdminDashboard() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [deletingId, setDeletingId] = useState(null);
+  const [completingId, setCompletingId] = useState(null);
+  const [filter, setFilter] = useState("ALL");
 
   async function login(event) {
     event.preventDefault();
@@ -18,7 +22,7 @@ function AdminDashboard() {
     const header = "Basic " + btoa(username + ":" + password);
 
     try {
-      const response = await fetch("https://cutbook-backend.onrender.com/api/appointments", {
+      const response = await fetch(API, {
         headers: { Authorization: header }
       });
 
@@ -30,8 +34,7 @@ function AdminDashboard() {
         throw new Error("Could not connect to the backend.");
       }
 
-      const data = await response.json();
-      setAppointments(data);
+      setAppointments(await response.json());
       setAuthHeader(header);
       setPassword("");
     } catch (err) {
@@ -46,7 +49,7 @@ function AdminDashboard() {
     setError("");
 
     try {
-      const response = await fetch("https://cutbook-backend.onrender.com/api/appointments", {
+      const response = await fetch(API, {
         headers: { Authorization: authHeader }
       });
 
@@ -62,6 +65,34 @@ function AdminDashboard() {
     }
   }
 
+  async function completeAppointment(id) {
+    if (!window.confirm("Mark this appointment as completed?")) return;
+
+    setCompletingId(id);
+    setError("");
+
+    try {
+      const response = await fetch(`${API}/${id}/complete`, {
+        method: "PUT",
+        headers: { Authorization: authHeader }
+      });
+
+      if (!response.ok) {
+        throw new Error("Could not mark appointment as completed.");
+      }
+
+      const updatedAppointment = await response.json();
+
+      setAppointments(previous =>
+        previous.map(a => a.id === id ? updatedAppointment : a)
+      );
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setCompletingId(null);
+    }
+  }
+
   async function cancelAppointment(id) {
     if (!window.confirm("Are you sure you want to cancel this appointment?")) return;
 
@@ -69,13 +100,10 @@ function AdminDashboard() {
     setError("");
 
     try {
-      const response = await fetch(
-        `https://cutbook-backend.onrender.com/api/appointments/${id}`,
-        {
-          method: "DELETE",
-          headers: { Authorization: authHeader }
-        }
-      );
+      const response = await fetch(`${API}/${id}`, {
+        method: "DELETE",
+        headers: { Authorization: authHeader }
+      });
 
       if (!response.ok) {
         throw new Error("Could not cancel appointment.");
@@ -95,7 +123,16 @@ function AdminDashboard() {
     setPassword("");
     setAppointments([]);
     setError("");
+    setFilter("ALL");
   }
+
+  const pendingCount = appointments.filter(a => a.status !== "COMPLETED").length;
+  const completedCount = appointments.filter(a => a.status === "COMPLETED").length;
+
+  const filteredAppointments = appointments.filter(a => {
+    const status = a.status || "PENDING";
+    return filter === "ALL" || status === filter;
+  });
 
   if (!authHeader) {
     return (
@@ -194,6 +231,14 @@ function AdminDashboard() {
             <p>TOTAL APPOINTMENTS</p>
             <h2>{appointments.length}</h2>
           </div>
+          <div className="admin-stat-card">
+            <p>PENDING</p>
+            <h2>{pendingCount}</h2>
+          </div>
+          <div className="admin-stat-card">
+            <p>COMPLETED</p>
+            <h2>{completedCount}</h2>
+          </div>
         </div>
 
         <div className="appointments-heading">
@@ -203,14 +248,41 @@ function AdminDashboard() {
           </button>
         </div>
 
+        <div style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "10px",
+          margin: "20px 0"
+        }}>
+          {["ALL", "PENDING", "COMPLETED"].map(option => (
+            <button
+              key={option}
+              onClick={() => setFilter(option)}
+              style={{
+                padding: "11px 20px",
+                border: "1px solid #c5a15a",
+                background: filter === option ? "#c5a15a" : "#151515",
+                color: filter === option ? "#111" : "#c5a15a",
+                fontWeight: "bold",
+                cursor: "pointer",
+                borderRadius: "4px"
+              }}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
+
         {error && <p className="admin-error">{error}</p>}
         {loading && <p>Loading appointments...</p>}
 
-        {!loading && appointments.length === 0 && (
-          <p className="empty-message">No appointments found.</p>
+        {!loading && filteredAppointments.length === 0 && (
+          <p className="empty-message">
+            No {filter === "ALL" ? "" : filter.toLowerCase()} appointments found.
+          </p>
         )}
 
-        {appointments.length > 0 && (
+        {filteredAppointments.length > 0 && (
           <div className="table-wrapper">
             <table className="appointments-table">
               <thead>
@@ -221,29 +293,66 @@ function AdminDashboard() {
                   <th>SERVICE</th>
                   <th>DATE</th>
                   <th>TIME</th>
+                  <th>STATUS</th>
                   <th>ACTION</th>
                 </tr>
               </thead>
               <tbody>
-                {appointments.map(a => (
-                  <tr key={a.id}>
-                    <td>#{a.id}</td>
-                    <td>{a.customerName}</td>
-                    <td>{a.phone}</td>
-                    <td>{a.service}</td>
-                    <td>{a.appointmentDate}</td>
-                    <td>{a.appointmentTime}</td>
-                    <td>
-                      <button
-                        className="cancel-booking-button"
-                        onClick={() => cancelAppointment(a.id)}
-                        disabled={deletingId === a.id}
-                      >
-                        {deletingId === a.id ? "CANCELLING..." : "CANCEL"}
-                      </button>
-                    </td>
-                  </tr>
-                ))}
+                {filteredAppointments.map(a => {
+                  const status = a.status || "PENDING";
+
+                  return (
+                    <tr key={a.id}>
+                      <td>#{a.id}</td>
+                      <td>{a.customerName}</td>
+                      <td>{a.phone}</td>
+                      <td>{a.service}</td>
+                      <td>{a.appointmentDate}</td>
+                      <td>{a.appointmentTime}</td>
+                      <td>
+                        <span style={{
+                          display: "inline-block",
+                          padding: "7px 12px",
+                          borderRadius: "4px",
+                          fontWeight: "bold",
+                          fontSize: "12px",
+                          color: status === "COMPLETED" ? "#72d69b" : "#e8bd62",
+                          background: status === "COMPLETED" ? "#173323" : "#352b16"
+                        }}>
+                          {status}
+                        </span>
+                      </td>
+                      <td>
+                        {status !== "COMPLETED" && (
+                          <button
+                            onClick={() => completeAppointment(a.id)}
+                            disabled={completingId === a.id}
+                            style={{
+                              padding: "9px 12px",
+                              margin: "3px",
+                              background: "#c5a15a",
+                              color: "#111",
+                              border: "none",
+                              cursor: "pointer",
+                              fontWeight: "bold"
+                            }}
+                          >
+                            {completingId === a.id ? "UPDATING..." : "✓ COMPLETE"}
+                          </button>
+                        )}
+
+                        <button
+                          className="cancel-booking-button"
+                          onClick={() => cancelAppointment(a.id)}
+                          disabled={deletingId === a.id}
+                          style={{ margin: "3px" }}
+                        >
+                          {deletingId === a.id ? "CANCELLING..." : "CANCEL"}
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -254,4 +363,3 @@ function AdminDashboard() {
 }
 
 export default AdminDashboard;
-

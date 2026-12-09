@@ -1,4 +1,3 @@
-
 package CutBookBackend.entity;
 
 import jakarta.persistence.*;
@@ -28,6 +27,9 @@ public class Appointment {
 
     @Column(nullable = false)
     private String appointmentTime;
+
+    @Column(nullable = false)
+    private String status = "PENDING";
 
     public Appointment() {}
 
@@ -81,5 +83,13 @@ public class Appointment {
 
     public void setAppointmentTime(String appointmentTime) {
         this.appointmentTime = appointmentTime;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }
