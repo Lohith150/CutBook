@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import AdminDashboard from "./AdminDashboard.jsx";
 import Welcome from "./Welcome.jsx";
@@ -66,7 +66,7 @@ function App() {
     setBookingError("");
 
     try {
-      const response = await fetch("http://localhost:8080/api/appointments", {
+      const response = await fetch("https://cutbook-backend.onrender.com/api/appointments", {
         credentials: "include",
         method: "POST",
         headers: {
@@ -124,14 +124,14 @@ function App() {
               </div>
 
               <button className="nav-button" onClick={scrollToBooking}>
-                Book Appointment →
+                Book Appointment â†’
               </button>
             </nav>
 
             <main>
               <section className="hero" id="home">
                 <div className="hero-content">
-                  <p className="eyebrow">✦ THE ART OF GROOMING</p>
+                  <p className="eyebrow">âœ¦ THE ART OF GROOMING</p>
 
                   <h1>
                     YOUR STYLE.
@@ -147,10 +147,10 @@ function App() {
 
                   <div className="hero-actions">
                     <button className="primary-button" onClick={scrollToBooking}>
-                      Book Your Slot <span>→</span>
+                      Book Your Slot <span>â†’</span>
                     </button>
                     <a href="#services" className="text-link">
-                      Explore Services →
+                      Explore Services â†’
                     </a>
                   </div>
 
@@ -164,7 +164,7 @@ function App() {
                       <p>Happy Customers</p>
                     </div>
                     <div>
-                      <h3>5★</h3>
+                      <h3>5â˜…</h3>
                       <p>Customer Rating</p>
                     </div>
                   </div>
@@ -204,20 +204,20 @@ function App() {
                       <div className="service-info">
                         <div className="service-top">
                           <h3>{service.name}</h3>
-                          <span>₹{service.price}</span>
+                          <span>â‚¹{service.price}</span>
                         </div>
 
                         <p>{service.description}</p>
 
                         <div className="service-bottom">
-                          <span>· {service.duration}</span>
+                          <span>Â· {service.duration}</span>
                           <button
                             onClick={() => {
                               setSelectedService(service);
                               scrollToBooking();
                             }}
                           >
-                            BOOK NOW →
+                            BOOK NOW â†’
                           </button>
                         </div>
                       </div>
@@ -239,7 +239,7 @@ function App() {
                 <div className="booking-card">
                   {confirmation ? (
                     <div className="success-message">
-                      <div className="success-icon">✓</div>
+                      <div className="success-icon">âœ“</div>
                       <h2>Booking Confirmed!</h2>
                       <p>
                         Thank you, {customerName}. Your appointment
@@ -249,7 +249,7 @@ function App() {
                         <p>Service: {selectedService.name}</p>
                         <p>Date: {date}</p>
                         <p>Time: {selectedTime}</p>
-                        <p>Price: ₹{selectedService.price}</p>
+                        <p>Price: â‚¹{selectedService.price}</p>
                       </div>
                       <button
                         className="primary-button"
@@ -307,7 +307,7 @@ function App() {
                       >
                         {services.map((service) => (
                           <option key={service.id} value={service.id}>
-                            {service.name} - ₹{service.price}
+                            {service.name} - â‚¹{service.price}
                           </option>
                         ))}
                       </select>
@@ -344,7 +344,7 @@ function App() {
 
                       <div className="booking-total">
                         <span>Total Amount</span>
-                        <strong>₹{selectedService.price}</strong>
+                        <strong>â‚¹{selectedService.price}</strong>
                       </div>
 
                       <button
@@ -354,7 +354,7 @@ function App() {
                       >
                         {bookingLoading
                           ? "Saving Booking..."
-                          : "Confirm Booking →"}
+                          : "Confirm Booking â†’"}
                       </button>
                     </form>
                   )}
@@ -369,7 +369,7 @@ function App() {
                   It's an expression of who you are.
                 </p>
                 <button className="primary-button" onClick={scrollToBooking}>
-                  Find Your Appointment →
+                  Find Your Appointment â†’
                 </button>
               </section>
             </main>
@@ -378,7 +378,7 @@ function App() {
               <a href="#" className="logo">
                 CUT<span>BOOK.</span>
               </a>
-              <p>© 2026 CutBook. All rights reserved.</p>
+              <p>Â© 2026 CutBook. All rights reserved.</p>
               <p>Crafted for a sharper you.</p>
             </footer>
           </div>
@@ -395,6 +395,7 @@ function App() {
 }
 
 export default App;
+
 
 
 

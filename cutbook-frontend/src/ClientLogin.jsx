@@ -15,7 +15,7 @@ export default function ClientLogin() {
 
     try {
       const response = await fetch(
-        "http://localhost:8080/api/customers/login",
+        "https://cutbook-backend.onrender.com/api/customers/login",
         {
           method: "POST",
           credentials: "include",
@@ -138,3 +138,4 @@ const linkStyle = {
   color: "#c5a15a",
   textDecoration: "none"
 };
+

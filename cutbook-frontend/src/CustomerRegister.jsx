@@ -21,7 +21,7 @@ export default function CustomerRegister() {
     setMessage("");
 
     try {
-      const response = await fetch("http://localhost:8080/api/customers/register", {
+      const response = await fetch("https://cutbook-backend.onrender.com/api/customers/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form)
@@ -115,3 +115,4 @@ const buttonStyle = {
   fontWeight: "bold",
   cursor: "pointer"
 };
+

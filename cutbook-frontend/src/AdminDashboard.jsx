@@ -18,7 +18,7 @@ function AdminDashboard() {
     const header = "Basic " + btoa(username + ":" + password);
 
     try {
-      const response = await fetch("http://localhost:8080/api/appointments", {
+      const response = await fetch("https://cutbook-backend.onrender.com/api/appointments", {
         headers: { Authorization: header }
       });
 
@@ -46,7 +46,7 @@ function AdminDashboard() {
     setError("");
 
     try {
-      const response = await fetch("http://localhost:8080/api/appointments", {
+      const response = await fetch("https://cutbook-backend.onrender.com/api/appointments", {
         headers: { Authorization: authHeader }
       });
 
@@ -70,7 +70,7 @@ function AdminDashboard() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/appointments/${id}`,
+        `https://cutbook-backend.onrender.com/api/appointments/${id}`,
         {
           method: "DELETE",
           headers: { Authorization: authHeader }
@@ -254,3 +254,4 @@ function AdminDashboard() {
 }
 
 export default AdminDashboard;
+
